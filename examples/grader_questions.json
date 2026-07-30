@@ -1,0 +1,35 @@
+[
+  {
+    "id": "inline_mean_median",
+    "timeout_seconds": 300,
+    "randomize": {
+      "values": "rng.sample(range(10, 100), 7)"
+    },
+    "messages": [
+      "For these values: $values, calculate the arithmetic mean and median. Reply with ONLY a JSON object like {\"mean\": <number rounded to 2 decimals>, \"median\": <number>}"
+    ],
+    "expected_code": "{\"mean\": round(statistics.mean(values), 2), \"median\": statistics.median(values)}"
+  },
+  {
+    "id": "multi_turn_revenue",
+    "timeout_seconds": 300,
+    "messages": [
+      "Use this quarterly revenue data in INR lakh: Q1=120, Q2=155, Q3=148, Q4=181.",
+      "Which quarter had the largest quarter-on-quarter percentage increase? Compare Q2 against Q1, Q3 against Q2, and Q4 against Q3. Reply with ONLY a JSON object like {\"quarter\": \"<quarter>\", \"increase_pct\": <number rounded to 2 decimals>}"
+    ],
+    "expected": {
+      "quarter": "Q2",
+      "increase_pct": 29.17
+    }
+  },
+  {
+    "id": "maternal_mortality_state",
+    "timeout_seconds": 300,
+    "messages": [
+      "Which state has the highest maternal mortality rate based on MOSPI data? Reply with ONLY a JSON object like {\"state\": \"<state name>\"}"
+    ],
+    "expected": {
+      "state": "Assam"
+    }
+  }
+]

@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: data-analyst-telegram-bot
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: REPLY_MODE
+        value: auto
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+    disk:
+      name: bot-data
+      mountPath: /data
+      sizeGB: 1
